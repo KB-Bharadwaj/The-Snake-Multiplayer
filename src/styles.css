@@ -1,0 +1,253 @@
+:root {
+  color-scheme: dark;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background: #071018;
+  color: #eff7f2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+button {
+  border: 0;
+  border-radius: 8px;
+  background: #22313a;
+  color: #eff7f2;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 18px;
+  font: inherit;
+  font-weight: 800;
+}
+
+button:hover {
+  background: #2c424e;
+}
+
+button.primary {
+  background: #f5c84b;
+  color: #162026;
+}
+
+button.primary:hover {
+  background: #ffdc6e;
+}
+
+.game-shell {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 8% 12%, rgba(35, 196, 131, 0.16), transparent 26%),
+    radial-gradient(circle at 92% 88%, rgba(255, 77, 125, 0.14), transparent 30%),
+    #071018;
+}
+
+.board {
+  width: 100vw;
+  height: 100vh;
+  display: block;
+}
+
+.hud {
+  position: absolute;
+  z-index: 2;
+  left: 16px;
+  right: 16px;
+  display: grid;
+  grid-template-columns: minmax(220px, 320px) auto minmax(220px, 320px);
+  gap: 12px;
+  align-items: start;
+  pointer-events: none;
+}
+
+.hud.top {
+  top: 14px;
+}
+
+.stat-panel {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(7, 16, 24, 0.78);
+  backdrop-filter: blur(18px);
+  border-radius: 8px;
+  padding: 12px;
+  min-width: 0;
+}
+
+.stat-panel.one {
+  box-shadow: inset 4px 0 0 #23c483;
+}
+
+.stat-panel.two {
+  box-shadow: inset 4px 0 0 #ff4d7d;
+}
+
+.eyebrow {
+  margin: 0 0 2px;
+  color: #9db0ba;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.stat-panel strong {
+  display: block;
+  font-size: clamp(1.05rem, 2vw, 1.45rem);
+  line-height: 1.1;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 12px;
+  margin-top: 10px;
+  align-items: center;
+  font-size: 0.86rem;
+}
+
+.stat-grid span {
+  color: #8fa2ad;
+}
+
+.stat-grid b {
+  justify-self: end;
+  text-align: right;
+  font-size: 0.85rem;
+}
+
+.boost-line {
+  height: 6px;
+  margin-top: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.boost-line span {
+  display: block;
+  height: 100%;
+  background: #f5c84b;
+}
+
+.center-status {
+  justify-self: center;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.pill {
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(7, 16, 24, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #dfe9e4;
+  font-size: 0.84rem;
+  font-weight: 800;
+  backdrop-filter: blur(18px);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(2, 7, 11, 0.48);
+}
+
+.dialog {
+  width: min(440px, 100%);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(9, 21, 30, 0.92);
+  box-shadow: 0 18px 70px rgba(0, 0, 0, 0.45);
+  padding: 28px;
+  text-align: center;
+}
+
+.dialog-icon {
+  width: 62px;
+  height: 62px;
+  border-radius: 999px;
+  background: #f5c84b;
+  color: #111b20;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 16px;
+}
+
+.dialog h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3.4rem);
+  line-height: 0.95;
+}
+
+.dialog p {
+  color: #bfd0d9;
+  line-height: 1.55;
+  margin: 14px auto 0;
+  max-width: 32rem;
+}
+
+.button-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+
+@media (max-width: 760px) {
+  .hud {
+    left: 8px;
+    right: 8px;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .center-status {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .stat-panel {
+    padding: 10px;
+  }
+
+  .stat-grid {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .stat-grid b {
+    justify-self: start;
+    text-align: left;
+  }
+}
